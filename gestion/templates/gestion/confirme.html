@@ -1,0 +1,13 @@
+{% extends 'gestion/base.html' %}
+{% block title %}confirmation{% endblock %}
+
+{% block content %}
+
+<h2>Confirmation de suppression</h2>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Oui, Supprimer</button>
+    <a href="{% url 'gestion:detail' inscription.apprenant.id %}">Annuler</a>
+</form>
+
+{% endblock %}

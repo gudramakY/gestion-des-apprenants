@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Page commune{% endblock%}</title>
+    <link rel="stylesheet" href="{% static 'gestion/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside id="aside">
+            <div class="side-header">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div class="titre">
+                    <strong> Gestion <span>Etudiants</span></strong>
+                    <small>Gestions d'inscriptions</small>
+                </div>
+            </div>
+            <nav class="ancres">
+                <a class="link" href="{% url 'gestion:accueil' %}">
+                    <span class="icon"><i class="fa-solid fa-house"></i></span>
+                    <span>Accueil</span>
+                </a>
+
+                <a class="link" href="{%url 'gestion:add_app'%}">
+                    <span class="icon"><i class="fa-solid fa-user-plus"></i></span>
+                    <span>Nouvel Etudiant</span>
+                </a>
+
+                <a class="link" href="{%url 'gestion:add_forma'%}">
+                    <span class="icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span>Nouvelle Formation</span>
+                </a>
+
+                <a class="link" href="{%url 'gestion:add'%}">
+                    <span class="icon"><i class="fa-solid fa-user-plus"></i></span>
+                    <span>Nouvelle Inscription</span>
+                </a>
+
+                <a class="link" href="{% url 'gestion:app' %}">
+                    <span class="icon"><i class="fa-solid fa-users"></i></span>
+                    <span>Tout Etudiants</span>
+                </a>
+
+                <a class="link" href="#">
+                    <span class="icon"><i class="fa-solid fa-user-minus"></i></span>
+                    <span>Inscriptions supprimees</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main">
+            <div class="main-header">
+                <div class="welcome-saying">
+                    <div class="hello">
+                        <h2>Bonjour, Gudra</h2>
+                        <p>Voici un apercu de la situation actuelle de votre etablissement</p>
+                    </div>
+                </div>
+
+                <div class="date-heure"></div>
+            </div>
+
+            {% block content %} {% endblock %}
+            
+        </main>
+    </div>
+    <script src="{% static 'gestion/css/js/script.js' %}"></script>
+</body>
+
+</html>

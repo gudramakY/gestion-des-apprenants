@@ -1,0 +1,44 @@
+{% extends 'gestion/base.html' %}
+{% block title %} {{titre}} {% endblock %}
+
+{% block content %}
+
+<div class="stats">
+    <div class="nbr-etudiants-inscrits">
+        <i class="fa-solid fa-users"></i>
+        <div class="total">
+            <p>Apprenants inscrits</p>
+            <p>{{apprenant|length}}</p>
+        </div>
+    </div>
+
+    <div class="nbr-etudiants-inscrits">
+        <i class="fa-solid fa-users"></i>
+        <div class="total">
+            <p>Nombres Inscriptions</p>
+            <p>{{inscription|length}}</p>
+        </div>
+    </div>
+
+    <div class="nbr-etudiants-supprimes">
+        <i class="fa-solid fa-trash"></i>
+        <div class="total">
+            <p>Inscriptions supprimees</p>
+            <p>0</p>
+        </div>
+    </div>
+
+    <div class="nbr-filieres">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <div class="total">
+            <p>Formations disponibles</p>
+            <p>{{formation|length}}</p>
+        </div>
+    </div>
+</div>
+
+<div class="hell0--hero">
+    <h1>Bienvenue dans notre application web</h1>
+</div>
+
+{% endblock %}

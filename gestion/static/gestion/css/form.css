@@ -1,0 +1,142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #fff;
+  background: #0c1118;
+}
+
+.container {
+  position: relative;
+  width: 950px;
+  height: 750px;
+  margin: 20px;
+  background: #0c1118;
+  border-radius: 30px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+form {
+  width: 100%;
+}
+.form-card {
+  position: absolute;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: #172332;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  padding: 40px;
+  z-index: 1;
+  transition:
+    0.6s ease-in-out 1.2s,
+    visibility 0s 1s;
+}
+h2 {
+  text-align: center;
+  margin: 15px 0;
+}
+/* label:nth-child(1) label:nth-child(2) label:nth-child(3)label:nth-child(4) {
+    display: none;
+} */
+label {
+  display: block;
+  font-size: 14px;
+  margin: 8px 0;
+  font-weight: 500;
+}
+.input-form {
+  width: 100%;
+  padding: 15px;
+  outline: none;
+  border-radius: 20px;
+  border: 2px solid #aca5a5;
+  background: transparent;
+  color: #fff;
+}
+.input-photo {
+  background: transparent;
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+.input-photo::file-selector-button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.helptext {
+  display: block;
+  font-size: 12px;
+  color: #201d1d;
+  margin: 5px 0 10px 0;
+}
+.btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  background: blue;
+  cursor: pointer;
+  border-radius: 20px;
+  color: #fff;
+  margin-top: 10px;
+}
+.all {
+  background: transparent;
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+.all option {
+  background: #fff;
+  color: #000;
+}
+
+.toggle-box {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.toggle-box::before {
+  content: "";
+  position: absolute;
+  left: -250%;
+  width: 300%;
+  height: 100%;
+  background: #101720;
+  border-radius: 150px;
+  z-index: 2;
+  transition: 1.8s ease-in-out;
+}
+
+.toggle-pannel {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  transition: 0.6s ease-in-out;
+}

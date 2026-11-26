@@ -1,0 +1,75 @@
+{% extends 'gestion/base.html' %}
+{% block title %}All Apprenant{% endblock %}
+
+{% block content %}
+
+<div class="filtre">
+    <div class="choice-filtre">
+        <a href="?statut=tous">Tous apprenants</a>
+        <a href="?statut=inscrit">inscrit</a>
+        <a href="?statut=non_inscrit">Non inscrit</a>
+    </div>
+    <form method="get" class="search-filter">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un apprenant...">
+        <button type="submit" id="btn-search">Rechercher</button>
+    </form>
+    <div class="effacer">
+        <a href="{% url 'gestion:list' %}">Modifier un apprenant</a>
+    </div>
+</div>
+
+<div class="table-wrapper" style="height: 450px;">
+    <table class="students-table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Postnom</th>
+                <th>Prenom</th>
+                <th>Email</th>
+                <th>Sexe</th>
+                <th>Statut</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for apprenant in apprenant %}
+            <tr>
+                <td class="student-name">{{apprenant.nom}}</td>
+                <td>{{apprenant.postnom}}</td>
+                <td>{{apprenant.prenom}}</td>
+                <td>{{apprenant.email}}</td>
+                <td>{{apprenant.sexe}}</td>
+                <td>
+                    {% if apprenant.est_inscrit %}
+                    <span
+                        style="background: lab(57.44% -54.82 47.81 / 0.208); color: #0de409; padding: 3px 8px;width: 55px; border-radius: 10px; border: 1px solid #0de409; display: flex; align-items: center; justify-content: start; font-weight: 500;">
+                        Inscrit
+                    </span>
+                    {% else %}
+                    <span
+                        style="background: rgba(255, 0, 0, 0.139); color: #d71414; border: 1px solid #d71414; padding: 3px 8px; border-radius: 10px; width: 80px; display: flex; align-items: center; justify-content: start; font-weight: 500;">
+                        Non inscrit
+                    </span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if apprenant.est_inscrit %}
+                    <a href="{% url 'gestion:detail' apprenant.id %}">Voir detail</a>
+                    {% else %}
+                    <a href="{% url 'gestion:add' %}">Inscrire</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td class="empty-state" colspan="4">
+                    <strong>Aucun apprenant enregistré</strong>
+                    <span>Les apprenants apparaîtront ici après leur ajout dans la base de données.</span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

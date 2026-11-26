@@ -1,0 +1,62 @@
+{% extends 'gestion/base.html' %}
+{% block title %} Detail {% endblock %}
+
+{% block content %}
+
+<div class="container-detail">
+    <div class="back"></div>
+    <div class="detail">
+
+        <div class="image">
+            {% if apprenant.photo %}
+            <img src="{{apprenant.photo.url}}" alt="Photo de {{apprenant.nom}}" class="profil-img">
+            {% else %}
+            <p>Pas de photo</p>
+            {% endif %}
+        </div>
+
+        <div class="infos">
+
+            {% for inscription in inscriptions %}
+            <div class="name">
+                <span>{{apprenant.nom}} {{apprenant.postnom}} <a href="{% url 'gestion:update_insc' inscription.id %}"><i class="fa-solid fa-pen-to-square"></i></a></span>
+                <div class="btn-action">
+                    <a href="{% url 'gestion:delete_insc' inscription.id %}" class="delete">Supprimer</a>
+                    <a href="{% url 'gestion:update_insc' inscription.id %}" class="update">Modifier</a>
+                </div>
+            </div>
+
+            <p><b><i class="fa-solid fa-envelope" style="color: #ccc;"></i>   {{apprenant.email}}</b></p>
+            <div class="formation-date">
+                <p><b><i class="fa-solid fa-graduation-cap" style="color: #ccc;"></i> </b> {{ inscription.formation.titre }}</p>
+                <p><b><i class="fa-solid fa-calendar" style="color: #ccc;"></i> </b> {{ inscription.date_inscription }}</p>
+            </div>
+
+            <div class="statut-payement" style="  border-bottom: 1px solid #8a8fa3;">
+                <p><b><i class="fa-solid fa-info-circle" style="color: #ccc;"></i> </b>
+                    {% if inscription.apprenant.est_inscrit %}
+                    <span
+                        style="background: lab(57.44% -54.82 47.81 / 0.208); color: #0de409; padding: 1px 6px;width: 45px; font-size: 11px; border-radius: 10px; border: 1px solid #0de409; display: flex; align-items: center; justify-content: start; font-weight: 500;">
+                        Inscrit
+                    </span>
+                    {% else %}
+                    <span
+                        style="background: rgba(255, 0, 0, 0.139); color: #d71414; border: 1px solid #d71414; padding: 1px 6px; border-radius: 10px; width: 80px; display: flex; align-items: center; justify-content: start; font-weight: 500;">
+                        Non inscrit
+                    </span>
+                    {% endif %}
+                </p>
+                <p><b><i class="fa-solid fa-coins" style="color: #ccc;"></i> </b>
+                    {% if inscription.payement_effectue %}
+                    Paye
+                    {% else %}
+                    Non paye
+                    {% endif %}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
