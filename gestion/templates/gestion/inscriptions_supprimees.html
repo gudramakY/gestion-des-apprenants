@@ -1,0 +1,39 @@
+{% extends 'gestion/base.html' %}
+{% block title %}Inscriptions supprimees{% endblock %}
+
+{% block content %}
+<div class="table-wrapper" style="height: 450px;">
+    <table class="students-table">
+        <thead>
+            <tr>
+                <th>Apprenant</th>
+                <th>Formation</th>
+                <th>Date de suppression</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inscription in inscriptions %}
+            <tr>
+                <td>{{ inscription.apprenant }}</td>
+                <td>{{ inscription.formation }}</td>
+                <td>{{ inscription.date_suppression|date:"d/m/Y H:i" }}</td>
+                <td>
+                    <form method="post" action="{% url 'gestion:restore_inscription' inscription.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Restaurer</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="empty-state">
+                    <strong>Aucune inscription supprimée</strong>
+                    <span>Les inscriptions supprimées apparaîtront ici.</span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,29 +1,29 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'gestion/base.html' %}
+{% block title %}{{ titre }}{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{% static 'gestion/css/form.css' %}">
-</head>
-
-<body>
-    <div class="container">
-        <div class="toggle-box">
-            <div class="toggle-pannel toggle-left">
-                <h1 class="h1">{{titre}}</h1>
+{% block content %}
+<section class="management-page">
+    <header class="management-page-heading">
+        <div>
+            <span class="dashboard-eyebrow">AFRINAS ACADÉMIE</span>
+            <h1>{{ titre }}</h1>
+            <p>Associez un apprenant à une formation et suivez son paiement.</p>
+        </div>
+        <a class="form-back-link" href="{% url 'gestion:app' %}">
+            <i class="fa-solid fa-arrow-left"></i> Retour aux apprenants
+        </a>
+    </header>
+    <div class="management-form-card">
+        <form class="management-form" method="post">
+            {% csrf_token %}
+            {{ inscription.as_p }}
+            <div class="management-form-actions">
+                <button class="dashboard-primary-action" type="submit">
+                    <i class="fa-solid fa-check"></i> Enregistrer
+                </button>
+                <a class="form-cancel-link" href="{% url 'gestion:app' %}">Annuler</a>
             </div>
-        </div>
-        <div class="form-card">
-            <form method="post" enctype="multipart/form-data">
-                {% csrf_token %}
-                {{ inscription.as_p }}
-                <button type="submit" class="btn">Enregistre</button>
-            </form>
-        </div>
+        </form>
     </div>
-</body>
-
-</html>
+</section>
+{% endblock %}

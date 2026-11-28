@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import Q
 
 class Apprenant(models.Model):
 
@@ -23,7 +24,7 @@ class Apprenant(models.Model):
 
     @property
     def est_inscrit(self):
-        return self.inscriptions.exists()
+        return self.inscriptions.filter(is_deleted=False).exists()
 
 
     def __str__(self):
@@ -46,11 +47,19 @@ class Inscription(models.Model):
     formation = models.ForeignKey(Formation, on_delete=models.CASCADE, related_name='inscriptions')
     date_inscription = models.DateField(auto_now_add=True)
     payement_effectue = models.BooleanField(default=False)
+    is_deleted = models.BooleanField(default=False)
+    date_suppression = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        unique_together = ('apprenant', 'formation')
         verbose_name = 'inscription'
         verbose_name_plural = 'inscriptions'
+        constraints = [
+            models.UniqueConstraint(
+                fields=('apprenant', 'formation'),
+                condition=Q(is_deleted=False),
+                name='unique_active_apprenant_formation',
+            ),
+        ]
 
 
     def __str__(self):

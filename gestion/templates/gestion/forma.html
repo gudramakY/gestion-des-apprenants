@@ -1,0 +1,71 @@
+{% extends 'gestion/base.html' %}
+{% block title %}Formations{% endblock %}
+
+{% block content %}
+<section class="formations-page">
+    <header class="formations-heading">
+        <div>
+            <span class="dashboard-eyebrow">CATALOGUE DE FORMATION</span>
+            <h1>Nos formations</h1>
+            <p>Consultez les programmes et le nombre d'apprenants inscrits.</p>
+        </div>
+        <a class="dashboard-primary-action" href="{% url 'gestion:add_forma' %}">
+            <i class="fa-solid fa-plus"></i> Nouvelle formation
+        </a>
+    </header>
+
+    <div class="formations-summary">
+        <span class="summary-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span><strong>{{ formations|length }}</strong> formation{{ formations|length|pluralize }} au catalogue</span>
+        <a href="{% url 'gestion:add' %}"><i class="fa-solid fa-user-plus"></i> Inscrire un apprenant</a>
+    </div>
+
+    {% if formations %}
+    <div class="formations-grid">
+        {% for formation in formations %}
+        <article class="formation-card">
+            <div class="formation-card-top">
+                <span class="formation-card-icon"><i class="fa-solid fa-book-open"></i></span>
+                {% if formation.date_fin < today %}
+                <span class="formation-status status-ended">Terminée</span>
+                {% elif formation.date_debut > today %}
+                <span class="formation-status status-upcoming">À venir</span>
+                {% else %}
+                <span class="formation-status status-active">En cours</span>
+                {% endif %}
+            </div>
+            <h2>{{ formation.titre }}</h2>
+            {% if formation.description %}
+            <p class="formation-description">{{ formation.description|truncatewords:24 }}</p>
+            {% else %}
+            <p class="formation-description description-empty">Aucune description renseignée.</p>
+            {% endif %}
+            <div class="formation-card-dates">
+                <span><i class="fa-regular fa-calendar"></i> Début</span>
+                <strong>{{ formation.date_debut|date:"d/m/Y" }}</strong>
+                <span><i class="fa-regular fa-calendar-check"></i> Fin</span>
+                <strong>{{ formation.date_fin|date:"d/m/Y" }}</strong>
+            </div>
+            <div class="formation-card-footer">
+                <span><i class="fa-solid fa-users"></i> Apprenants inscrits</span>
+                <strong>{{ formation.nombre_inscrits }}</strong>
+            </div>
+            <div class="formation-card-actions">
+                <a href="{% url 'gestion:formation_detail' formation.id %}"><i class="fa-solid fa-users"></i> Participants</a>
+                <a href="{% url 'gestion:update_forma' formation.id %}"><i class="fa-solid fa-pen"></i> Modifier</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="formations-empty">
+        <span class="formations-empty-icon"><i class="fa-solid fa-book-open"></i></span>
+        <h2>Aucune formation pour le moment</h2>
+        <p>Créez votre première formation pour la proposer aux apprenants.</p>
+        <a class="dashboard-primary-action" href="{% url 'gestion:add_forma' %}">
+            <i class="fa-solid fa-plus"></i> Ajouter une formation
+        </a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

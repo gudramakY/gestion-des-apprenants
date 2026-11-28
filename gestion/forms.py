@@ -39,12 +39,17 @@ class FormationForm(forms.ModelForm):
         model = Formation
         fields = [
             "titre",
+            "description",
             'date_debut',
             'date_fin',
         ]
         widgets = {
             "titre":forms.TextInput(attrs={
                 'class':'input-form'
+            }),
+            "description":forms.Textarea(attrs={
+                'class':'input-form',
+                'rows': 4,
             }),
             "date_debut": forms.DateInput(attrs={
                 'class':'input-form',
@@ -75,3 +80,24 @@ class InscriptionForm(forms.ModelForm):
                 'class':'check'
             })
         }
+
+    def clean(self):
+        cleaned_data = super().clean()
+        apprenant = cleaned_data.get('apprenant')
+        formation = cleaned_data.get('formation')
+        if apprenant and formation:
+            active = Inscription.objects.filter(
+                apprenant=apprenant,
+                formation=formation,
+                is_deleted=False,
+            )
+            if self.instance.pk:
+                active = active.exclude(pk=self.instance.pk)
+            if active.exists():
+                raise forms.ValidationError(
+                    "Cet apprenant est deja inscrit a cette formation."
+                )
+        return cleaned_data
+
+    def validate_unique(self):
+        pass

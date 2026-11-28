@@ -4,6 +4,7 @@
 {% block content %}
 
 <h2>Confirmation de suppression</h2>
+<p>Cette inscription sera déplacée dans la corbeille. Vous pourrez la restaurer.</p>
 <form method="post">
     {% csrf_token %}
     <button type="submit">Oui, Supprimer</button>

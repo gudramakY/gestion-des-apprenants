@@ -1,44 +1,115 @@
 {% extends 'gestion/base.html' %}
-{% block title %} {{titre}} {% endblock %}
+{% block title %}{{ titre }}{% endblock %}
 
 {% block content %}
-
-<div class="stats">
-    <div class="nbr-etudiants-inscrits">
-        <i class="fa-solid fa-users"></i>
-        <div class="total">
-            <p>Apprenants inscrits</p>
-            <p>{{apprenant|length}}</p>
+<section class="dashboard">
+    <div class="dashboard-hero">
+        <div>
+            <span class="dashboard-eyebrow">VOTRE ETABLISSEMENT EN UN COUP D'OEIL</span>
+            <h1>Tableau de bord</h1>
+            <p>Suivez vos apprenants, formations et inscriptions depuis un seul endroit.</p>
         </div>
+        <a class="dashboard-primary-action" href="{% url 'gestion:add' %}">
+            <i class="fa-solid fa-plus"></i> Nouvelle inscription
+        </a>
     </div>
 
-    <div class="nbr-etudiants-inscrits">
-        <i class="fa-solid fa-users"></i>
-        <div class="total">
-            <p>Nombres Inscriptions</p>
-            <p>{{inscription|length}}</p>
-        </div>
+    <div class="dashboard-stats">
+        <a class="dashboard-stat stat-learners" href="{% url 'gestion:app' %}">
+            <span class="stat-icon"><i class="fa-solid fa-users"></i></span>
+            <span class="stat-copy">
+                <span class="stat-label">Apprenants inscrits</span>
+                <strong>{{ apprenants_inscrits }}</strong>
+                <span class="stat-hint">Voir les apprenants <i class="fa-solid fa-arrow-right"></i></span>
+            </span>
+        </a>
+        <a class="dashboard-stat stat-enrollments" href="{% url 'gestion:app' %}">
+            <span class="stat-icon"><i class="fa-solid fa-clipboard-check"></i></span>
+            <span class="stat-copy">
+                <span class="stat-label">Inscriptions actives</span>
+                <strong>{{ nombre_inscriptions }}</strong>
+                <span class="stat-hint">Consulter la liste <i class="fa-solid fa-arrow-right"></i></span>
+            </span>
+        </a>
+        <a class="dashboard-stat stat-courses" href="{% url 'gestion:forma' %}">
+            <span class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+            <span class="stat-copy">
+                <span class="stat-label">Formations</span>
+                <strong>{{ nombre_formations }}</strong>
+                <span class="stat-hint">Voir les formations <i class="fa-solid fa-arrow-right"></i></span>
+            </span>
+        </a>
+        <a class="dashboard-stat stat-trash" href="{% url 'gestion:inscriptions_supprimees' %}">
+            <span class="stat-icon"><i class="fa-solid fa-box-archive"></i></span>
+            <span class="stat-copy">
+                <span class="stat-label">Dans la corbeille</span>
+                <strong>{{ nombre_inscriptions_supprimees }}</strong>
+                <span class="stat-hint">Gérer la corbeille <i class="fa-solid fa-arrow-right"></i></span>
+            </span>
+        </a>
     </div>
 
-    <div class="nbr-etudiants-supprimes">
-        <i class="fa-solid fa-trash"></i>
-        <div class="total">
-            <p>Inscriptions supprimees</p>
-            <p>0</p>
-        </div>
+    <div class="dashboard-columns">
+        <section class="dashboard-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">ACTIVITE</span>
+                    <h2>Inscriptions récentes</h2>
+                </div>
+                <a class="panel-link" href="{% url 'gestion:app' %}">Tout voir <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="recent-list">
+                {% for inscription in inscriptions_recentes %}
+                <a class="recent-item" href="{% url 'gestion:detail' inscription.apprenant.id %}">
+                    <span class="recent-avatar">{{ inscription.apprenant.prenom|first|upper }}{{ inscription.apprenant.nom|first|upper }}</span>
+                    <span class="recent-person">
+                        <strong>{{ inscription.apprenant.prenom }} {{ inscription.apprenant.nom }}</strong>
+                        <small>{{ inscription.formation.titre }}</small>
+                    </span>
+                    <span class="recent-date">{{ inscription.date_inscription|date:"d/m/Y" }}</span>
+                    <i class="fa-solid fa-chevron-right recent-chevron"></i>
+                </a>
+                {% empty %}
+                <div class="dashboard-empty">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <strong>Aucune inscription pour le moment</strong>
+                    <span>Ajoutez votre première inscription pour commencer le suivi.</span>
+                    <a href="{% url 'gestion:add' %}">Créer une inscription</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="dashboard-panel shortcuts-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">ACCES RAPIDE</span>
+                    <h2>Raccourcis</h2>
+                </div>
+            </div>
+            <div class="shortcut-list">
+                <a class="shortcut-card" href="{% url 'gestion:add_app' %}">
+                    <span class="shortcut-icon shortcut-blue"><i class="fa-solid fa-user-plus"></i></span>
+                    <span><strong>Ajouter un apprenant</strong><small>Créer un nouveau dossier</small></span>
+                    <i class="fa-solid fa-arrow-right shortcut-arrow"></i>
+                </a>
+                <a class="shortcut-card" href="{% url 'gestion:add_forma' %}">
+                    <span class="shortcut-icon shortcut-purple"><i class="fa-solid fa-book-open"></i></span>
+                    <span><strong>Créer une formation</strong><small>Ajouter un nouveau programme</small></span>
+                    <i class="fa-solid fa-arrow-right shortcut-arrow"></i>
+                </a>
+                <a class="shortcut-card" href="{% url 'gestion:add' %}">
+                    <span class="shortcut-icon shortcut-green"><i class="fa-solid fa-file-circle-plus"></i></span>
+                    <span><strong>Inscrire à une formation</strong><small>Enregistrer une inscription</small></span>
+                    <i class="fa-solid fa-arrow-right shortcut-arrow"></i>
+                </a>
+                <a class="shortcut-card" href="{% url 'gestion:forma' %}">
+                    <span class="shortcut-icon shortcut-orange"><i class="fa-solid fa-chart-column"></i></span>
+                    <span><strong>Voir les formations</strong><small>Consulter l'offre disponible</small></span>
+                    <i class="fa-solid fa-arrow-right shortcut-arrow"></i>
+                </a>
+            </div>
+        </section>
     </div>
-
-    <div class="nbr-filieres">
-        <i class="fa-solid fa-graduation-cap"></i>
-        <div class="total">
-            <p>Formations disponibles</p>
-            <p>{{formation|length}}</p>
-        </div>
-    </div>
-</div>
-
-<div class="hell0--hero">
-    <h1>Bienvenue dans notre application web</h1>
-</div>
-
+</section>
 {% endblock %}

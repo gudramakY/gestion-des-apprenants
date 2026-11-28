@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion · Afrinas Académie</title>
+    <link rel="stylesheet" href="{% static 'gestion/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <div class="auth-brand">
+            <span class="auth-logo"><i class="fa-solid fa-graduation-cap"></i></span>
+            <span class="dashboard-eyebrow">ESPACE DE GESTION</span>
+            <h1>Afrinas Académie</h1>
+            <p>Connectez-vous pour gérer les formations et les apprenants.</p>
+        </div>
+        <form class="auth-form" method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="auth-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <label for="{{ form.username.id_for_label }}">Nom d'utilisateur</label>
+            {{ form.username }}
+            {% for error in form.username.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            <label for="{{ form.password.id_for_label }}">Mot de passe</label>
+            {{ form.password }}
+            {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit"><i class="fa-solid fa-arrow-right-to-bracket"></i> Se connecter</button>
+        </form>
+        <p class="auth-note">L’accès est réservé aux comptes créés par l’administrateur.</p>
+    </main>
+</body>
+</html>

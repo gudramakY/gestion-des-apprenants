@@ -129,3 +129,7 @@ MAILERS = {
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+LOGIN_URL = 'gestion:login'
+LOGIN_REDIRECT_URL = 'gestion:accueil'
+LOGOUT_REDIRECT_URL = 'gestion:login'

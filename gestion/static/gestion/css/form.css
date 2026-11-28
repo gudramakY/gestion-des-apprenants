@@ -140,3 +140,169 @@ label {
   z-index: 2;
   transition: 0.6s ease-in-out;
 }
+
+body {
+  height: auto;
+  min-height: 100vh;
+  padding: 24px;
+  background: #f7f6f2;
+  color: #29261f;
+}
+
+.container {
+  width: min(950px, 100%);
+  height: auto;
+  min-height: 620px;
+  background: #fff;
+  box-shadow: 0 22px 70px rgba(62, 49, 18, 0.12);
+}
+
+.toggle-box::before {
+  left: 0;
+  width: 38%;
+  background: #b58a2a;
+  border-radius: 0 35% 35% 0;
+  transition: none;
+}
+
+.toggle-pannel {
+  left: 0;
+  width: 38%;
+  padding: 30px;
+  color: #fff;
+  text-align: center;
+  transition: none;
+}
+
+.toggle-pannel .brand-mark {
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: 42px;
+}
+
+.toggle-pannel .h1 {
+  font-size: 28px;
+}
+
+.toggle-pannel p {
+  margin-top: 8px;
+  color: #fff8e9;
+}
+
+.form-card {
+  position: relative;
+  right: auto;
+  width: 62%;
+  min-height: 620px;
+  height: auto;
+  margin-left: 38%;
+  padding: 42px;
+  background: #fff;
+  color: #29261f;
+  transition: none;
+}
+
+.form-card form {
+  max-width: 440px;
+  margin: auto;
+}
+
+.form-card label {
+  color: #48443b;
+}
+
+.form-card .input-form,
+.form-card .all {
+  border: 1px solid #e8e1d2;
+  border-radius: 9px;
+  background: #fff;
+  color: #29261f;
+}
+
+.form-card .input-form:focus,
+.form-card .all:focus {
+  border-color: #b58a2a;
+  outline: 3px solid rgba(181, 138, 42, 0.12);
+}
+
+.form-card .input-photo {
+  border-color: #e8e1d2;
+  color: #29261f;
+}
+
+.form-card .input-photo::file-selector-button {
+  background: #f5eedc;
+  color: #896519;
+}
+
+.form-card .helptext {
+  color: #746f64;
+}
+
+.form-card .btn {
+  border-radius: 9px;
+  background: #b58a2a;
+  font-weight: 700;
+}
+
+.form-card .btn:hover {
+  background: #896519;
+}
+
+.form-cancel {
+  display: block;
+  margin-top: 14px;
+  color: #896519;
+  font-size: 13px;
+  text-align: center;
+}
+
+.form-card .errorlist {
+  margin: 4px 0;
+  color: #a33b32;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 14px;
+  }
+
+  .container {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .toggle-box {
+    position: relative;
+    height: auto;
+  }
+
+  .toggle-box::before {
+    display: none;
+  }
+
+  .toggle-pannel {
+    position: relative;
+    width: 100%;
+    min-height: 180px;
+    padding: 22px;
+    border-radius: 0;
+  }
+
+  .toggle-pannel .brand-mark {
+    margin-bottom: 8px;
+    font-size: 30px;
+  }
+
+  .toggle-pannel .h1 {
+    font-size: 22px;
+  }
+
+  .form-card {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 24px;
+  }
+}

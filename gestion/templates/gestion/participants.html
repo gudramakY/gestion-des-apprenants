@@ -1,0 +1,66 @@
+{% extends 'gestion/base.html' %}
+{% block title %}Participants · {{ formation.titre }}{% endblock %}
+
+{% block content %}
+<section class="formations-page">
+    <header class="formations-heading">
+        <div>
+            <span class="dashboard-eyebrow">PARTICIPANTS DE LA FORMATION</span>
+            <h1>{{ formation.titre }}</h1>
+            <p>{{ formation.date_debut|date:"d/m/Y" }} — {{ formation.date_fin|date:"d/m/Y" }}</p>
+        </div>
+        <a class="dashboard-primary-action" href="{% url 'gestion:add' %}">
+            <i class="fa-solid fa-user-plus"></i> Inscrire un participant
+        </a>
+    </header>
+
+    <div class="participants-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="panel-eyebrow">LISTE DES INSCRITS</span>
+                <h2>{{ inscriptions|length }} participant{{ inscriptions|length|pluralize }}</h2>
+            </div>
+            <a class="panel-link" href="{% url 'gestion:forma' %}"><i class="fa-solid fa-arrow-left"></i> Retour aux formations</a>
+        </div>
+        <div class="table-wrapper participants-table-wrapper">
+            <table class="students-table">
+                <thead>
+                    <tr>
+                        <th>Participant</th>
+                        <th>Adresse e-mail</th>
+                        <th>Date d'inscription</th>
+                        <th>Paiement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inscription in inscriptions %}
+                    <tr>
+                        <td class="student-name">
+                            <a href="{% url 'gestion:detail' inscription.apprenant.id %}">
+                                {{ inscription.apprenant.prenom }} {{ inscription.apprenant.nom }} {{ inscription.apprenant.postnom }}
+                            </a>
+                        </td>
+                        <td>{{ inscription.apprenant.email|default:"—" }}</td>
+                        <td>{{ inscription.date_inscription|date:"d/m/Y" }}</td>
+                        <td>
+                            {% if inscription.payement_effectue %}
+                            <span class="payment-status payment-paid">Payé</span>
+                            {% else %}
+                            <span class="payment-status payment-pending">En attente</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <strong>Aucun participant inscrit</strong>
+                            <span>Les inscriptions à cette formation apparaîtront ici.</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,11 +1,11 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Page commune{% endblock%}</title>
+    <title>{% block title %}Afrinas Académie{% endblock %} · Afrinas Académie</title>
     <link rel="stylesheet" href="{% static 'gestion/css/style.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -16,8 +16,8 @@
             <div class="side-header">
                 <i class="fa-solid fa-graduation-cap"></i>
                 <div class="titre">
-                    <strong> Gestion <span>Etudiants</span></strong>
-                    <small>Gestions d'inscriptions</small>
+                    <strong>Afrinas <span>Académie</span></strong>
+                    <small>Gestion des formations</small>
                 </div>
             </div>
             <nav class="ancres">
@@ -46,9 +46,14 @@
                     <span>Tout Etudiants</span>
                 </a>
 
-                <a class="link" href="#">
+                <a class="link" href="{% url 'gestion:inscriptions_supprimees' %}">
                     <span class="icon"><i class="fa-solid fa-user-minus"></i></span>
-                    <span>Inscriptions supprimees</span>
+                    <span>Inscriptions supprimées</span>
+                </a>
+
+                <a class="link" href="{% url 'gestion:forma' %}">
+                    <span class="icon"><i class="fa-solid fa-book-open"></i></span>
+                    <span>Formations</span>
                 </a>
             </nav>
         </aside>
@@ -57,12 +62,18 @@
             <div class="main-header">
                 <div class="welcome-saying">
                     <div class="hello">
-                        <h2>Bonjour, Gudra</h2>
-                        <p>Voici un apercu de la situation actuelle de votre etablissement</p>
+                        <h2>Bonjour, {{ request.user.first_name|default:request.user.username }}</h2>
+                        <p>Gérez votre académie et suivez votre activité en un coup d'œil.</p>
                     </div>
                 </div>
 
-                <div class="date-heure"></div>
+                <div class="session-toolbar">
+                    <span class="session-user"><i class="fa-regular fa-circle-user"></i> {{ request.user.username }}</span>
+                    <form method="post" action="{% url 'gestion:logout' %}">
+                        {% csrf_token %}
+                        <button class="logout-button" type="submit"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button>
+                    </form>
+                </div>
             </div>
 
             {% block content %} {% endblock %}
